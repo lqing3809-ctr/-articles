@@ -97,5 +97,18 @@ footer a{color:var(--blue);text-decoration:none}
 function showToast(m){var t=document.getElementById('toast');t.innerText=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2000)}
 function copyWx(){var t='Xapple88X';function done(){showToast('微信号已复制：'+t)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){showToast('微信号：'+t)}document.body.removeChild(ta)}}
 </script>
+<div id="mallPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:flex-end;justify-content:center;">
+  <div style="position:relative;width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;padding:24px 22px 26px;box-sizing:border-box;box-shadow:0 -8px 30px rgba(0,0,0,.2);">
+    <button onclick="closeMallPopup()" aria-label="关闭" style="position:absolute;top:10px;right:14px;background:none;border:none;color:#999;font-size:22px;cursor:pointer;line-height:1;">×</button>
+    <div style="font-size:17px;font-weight:bold;color:#1d1d1f;margin-bottom:6px;">🛍️ 看教程不如直接买成品号</div>
+    <p style="font-size:13px;line-height:1.7;color:#666;margin:0 0 14px;">全球账号会员数字商城：各地区 Apple ID、ChatGPT、TikTok、Telegram、Instagram、Gmail、美区礼品卡都有，一人一号、可改密码，付款后人工发货。</p>
+    <a href="https://xapple88x.vip" target="_blank" style="display:block;text-align:center;background:#0071e3;color:#fff;font-size:15px;font-weight:bold;padding:12px;border-radius:12px;text-decoration:none;">进入商城看看</a>
+    <div onclick="closeMallPopup()" style="margin-top:10px;text-align:center;font-size:12px;color:#999;cursor:pointer;">先看教程</div>
+  </div>
+</div>
+<script>
+function closeMallPopup(){document.getElementById('mallPopup').style.display='none';try{sessionStorage.setItem('mallPopupClosed','1')}catch(e){}}
+setTimeout(function(){try{if(sessionStorage.getItem('mallPopupClosed'))return}catch(e){}document.getElementById('mallPopup').style.display='flex'},2000);
+</script>
 </body>
 </html>
